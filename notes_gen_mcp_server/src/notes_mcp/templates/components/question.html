@@ -1,0 +1,38 @@
+{# Template component for Practice Questions and GATE PYQs #}
+<div class="question-card" {% if question.source_ids %}data-sources="{{ question.source_ids | join(',') }}"{% endif %}>
+    <div class="question-header">
+        <div class="question-badges">
+            <span class="badge badge-qtype">{{ question.question_type.value if question.question_type.value is defined else question.question_type }}</span>
+            {% if question.year %}
+            <span class="badge badge-year">GATE {{ question.year }}</span>
+            {% endif %}
+            {% if question.marks %}
+            <span class="badge badge-marks">{{ question.marks }} Mark{% if question.marks > 1 %}s{% endif %}</span>
+            {% endif %}
+        </div>
+        {% if question.source %}
+        <span class="unit">{{ question.source }}</span>
+        {% endif %}
+    </div>
+    
+    <div class="question-text">
+        {{ question.question }}
+    </div>
+
+    {% if question.options %}
+    <ol class="question-options">
+        {% for opt in question.options %}
+        <li>{{ opt }}</li>
+        {% endfor %}
+    </ol>
+    {% endif %}
+
+    <div class="question-answer-box">
+        <div><span class="correct-answer-pill">Correct Answer: {{ question.correct_answer }}</span></div>
+        {% if question.explanation %}
+        <div class="question-explanation">
+            <strong>Solution Explanation:</strong> {{ question.explanation }}
+        </div>
+        {% endif %}
+    </div>
+</div>

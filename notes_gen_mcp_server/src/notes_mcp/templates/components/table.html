@@ -1,0 +1,25 @@
+{# Template component for a Comparison Table #}
+<div class="table-block" {% if table.source_ids %}data-sources="{{ table.source_ids | join(',') }}"{% endif %}>
+    <h4 class="table-title">{{ table.title }}</h4>
+    {% if table.description %}
+    <p class="table-description">{{ table.description }}</p>
+    {% endif %}
+    <table class="comparison-table">
+        <thead>
+            <tr>
+                {% for head in table.headers %}
+                <th>{{ head }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in table.rows %}
+            <tr>
+                {% for cell in row %}
+                <td>{{ cell }}</td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

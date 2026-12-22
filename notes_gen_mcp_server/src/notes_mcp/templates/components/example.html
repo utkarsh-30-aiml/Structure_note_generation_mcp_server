@@ -1,0 +1,28 @@
+{# Template component for a Solved Example block #}
+<div class="example-block" {% if example.source_ids %}data-sources="{{ example.source_ids | join(',') }}"{% endif %}>
+    <h4 class="example-title">{{ example.title }}</h4>
+    <div class="example-problem">
+        <strong>Problem:</strong> {{ example.problem }}
+    </div>
+    {% if example.given %}
+    <div class="example-given">
+        <strong>Given Data:</strong> {{ example.given }}
+    </div>
+    {% endif %}
+    <div class="solution-steps">
+        <strong>Solution Steps:</strong>
+        <ol>
+            {% for step in example.solution_steps %}
+            <li class="solution-step">{{ step }}</li>
+            {% endfor %}
+        </ol>
+    </div>
+    <div class="final-answer-box">
+        <strong>Final Answer:</strong> {{ example.final_answer }}
+    </div>
+    {% if example.explanation %}
+    <p class="formula-explanation" style="margin-top: 0.6rem;">
+        <strong>Discussion:</strong> {{ example.explanation }}
+    </p>
+    {% endif %}
+</div>

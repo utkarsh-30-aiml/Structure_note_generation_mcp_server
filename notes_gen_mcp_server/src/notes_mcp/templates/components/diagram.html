@@ -1,0 +1,10 @@
+{# Template component for a Mermaid Diagram #}
+<div class="diagram-block" {% if diagram.source_ids %}data-sources="{{ diagram.source_ids | join(',') }}"{% endif %}>
+    <h4 class="diagram-title">{{ diagram.title }}</h4>
+    <div class="diagram-container">
+        <pre class="mermaid">{{ diagram.mermaid_code }}</pre>
+    </div>
+    {% if diagram.explanation %}
+    <p class="diagram-explanation">{{ diagram.explanation }}</p>
+    {% endif %}
+</div>

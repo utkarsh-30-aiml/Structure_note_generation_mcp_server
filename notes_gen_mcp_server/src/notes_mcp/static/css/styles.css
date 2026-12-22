@@ -1,0 +1,900 @@
+/* ==========================================================================
+   Study Notes MCP Server — Academic & Modern CSS Stylesheet
+   ========================================================================== */
+
+/* ── Reset & Variables ─────────────────────────────────────────────────── */
+:root {
+  --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "Fira Code", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+  --font-heading: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  
+  /* Academic Navy & Slate Palette */
+  --color-primary: #1e3a8a;       /* Deep Navy */
+  --color-primary-light: #3b82f6; /* Accent Blue */
+  --color-primary-bg: #eff6ff;    /* Very light blue */
+  --color-secondary: #0f766e;     /* Teal / Green accent */
+  --color-secondary-bg: #f0fdfa;
+  
+  --color-dark: #1e293b;          /* Slate 800 */
+  --color-text: #334155;          /* Slate 700 */
+  --color-muted: #64748b;         /* Slate 500 */
+  --color-border: #e2e8f0;        /* Slate 200 */
+  --color-border-dark: #cbd5e1;   /* Slate 300 */
+  --color-bg-light: #f8fafc;      /* Slate 50 */
+  --color-white: #ffffff;
+  
+  /* Alert / Special boxes */
+  --color-warning-border: #f59e0b;
+  --color-warning-bg: #fffbeb;
+  --color-warning-text: #92400e;
+  
+  --color-error-border: #ef4444;
+  --color-error-bg: #fef2f2;
+  --color-error-text: #b91c1c;
+
+  --color-success-border: #10b981;
+  --color-success-bg: #ecfdf5;
+  --color-success-text: #065f46;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  color: var(--color-text);
+  background-color: var(--color-white);
+  line-height: 1.65;
+  font-size: 14px;
+  padding: 0;
+  margin: 0;
+}
+
+/* ── Document Container ────────────────────────────────────────────────── */
+.document-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2.5rem 3rem;
+  background: var(--color-white);
+}
+
+/* ── Typography & Headings ─────────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--color-dark);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+h1 {
+  font-size: 2.2rem;
+  color: var(--color-primary);
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+  color: var(--color-primary);
+  border-bottom: 2px solid var(--color-border);
+  padding-bottom: 0.4rem;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+  color: var(--color-dark);
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+h4 {
+  font-size: 1.05rem;
+  color: var(--color-dark);
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+p {
+  margin-bottom: 1rem;
+}
+
+strong {
+  color: var(--color-dark);
+}
+
+/* ── Cover / Header Banner ─────────────────────────────────────────────── */
+.doc-header {
+  border-bottom: 3px solid var(--color-primary);
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.doc-meta-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.badge-subject {
+  background-color: var(--color-primary-bg);
+  color: var(--color-primary);
+  border: 1px solid #bfdbfe;
+}
+
+.badge-topic {
+  background-color: var(--color-secondary-bg);
+  color: var(--color-secondary);
+  border: 1px solid #99f6e4;
+}
+
+.badge-difficulty {
+  background-color: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+.badge-time {
+  background-color: #f3f4f6;
+  color: #4b5563;
+  border: 1px solid #e5e7eb;
+}
+
+.doc-description {
+  font-size: 1.05rem;
+  color: var(--color-muted);
+  font-style: italic;
+  margin-top: 0.5rem;
+}
+
+/* ── Prerequisites & Learning Objectives ───────────────────────────────── */
+.objectives-box, .prereq-box {
+  background-color: var(--color-bg-light);
+  border-left: 4px solid var(--color-primary-light);
+  padding: 1rem 1.25rem;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  margin-bottom: 1.5rem;
+}
+
+.prereq-box {
+  border-left-color: var(--color-secondary);
+  background-color: var(--color-secondary-bg);
+}
+
+.objectives-box h3, .prereq-box h3 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.objectives-box ul, .prereq-box ul {
+  padding-left: 1.5rem;
+  margin-bottom: 0;
+}
+
+.objectives-box li, .prereq-box li {
+  margin-bottom: 0.35rem;
+}
+
+/* ── Table of Contents ─────────────────────────────────────────────────── */
+.toc-box {
+  background: var(--color-bg-light);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.toc-box h3 {
+  margin-top: 0;
+  font-size: 1.1rem;
+  color: var(--color-primary);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 0.4rem;
+}
+
+.toc-box ol {
+  padding-left: 1.5rem;
+  margin-top: 0.6rem;
+}
+
+.toc-box li {
+  margin-bottom: 0.4rem;
+}
+
+.toc-box a {
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.toc-box a:hover {
+  text-decoration: underline;
+}
+
+.toc-box ol ol {
+  list-style-type: lower-alpha;
+  margin-top: 0.3rem;
+}
+
+/* ── Section Blocks ────────────────────────────────────────────────────── */
+.section-block {
+  margin-bottom: 2.5rem;
+}
+
+.subsection-block {
+  margin-left: 1rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--color-border);
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.key-points-box {
+  background: #f0fdf4;
+  border-left: 4px solid var(--color-success-border);
+  padding: 0.9rem 1.2rem;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  margin: 1rem 0;
+}
+
+.key-points-box h4 {
+  color: var(--color-success-text);
+  margin-top: 0;
+  margin-bottom: 0.4rem;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+}
+
+.key-points-box ul {
+  padding-left: 1.4rem;
+  margin-bottom: 0;
+}
+
+.key-points-box li {
+  margin-bottom: 0.3rem;
+  color: #14532d;
+}
+
+/* ── Formula Card ──────────────────────────────────────────────────────── */
+.formula-block {
+  background: #f8fafc;
+  border: 1px solid var(--color-border-dark);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  margin: 1.5rem 0;
+  box-shadow: var(--shadow-sm);
+  page-break-inside: avoid;
+}
+
+.formula-title {
+  color: var(--color-primary);
+  font-size: 1.05rem;
+  margin-top: 0;
+  margin-bottom: 0.6rem;
+}
+
+.formula-latex {
+  font-size: 1.15rem;
+  padding: 0.8rem 1rem;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  text-align: center;
+  overflow-x: auto;
+  margin-bottom: 0.8rem;
+}
+
+.formula-explanation {
+  font-size: 0.92rem;
+  color: var(--color-text);
+  margin-bottom: 0.6rem;
+}
+
+.formula-variables {
+  margin-top: 0.6rem;
+}
+
+.variables-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.variables-table th, .variables-table td {
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--color-border);
+  text-align: left;
+}
+
+.variables-table th {
+  background-color: var(--color-bg-light);
+  font-weight: 600;
+}
+
+.variables-table code {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.unit {
+  color: var(--color-muted);
+  font-size: 0.8rem;
+}
+
+.formula-usage {
+  margin-top: 0.6rem;
+  font-size: 0.88rem;
+  background: var(--color-primary-bg);
+  padding: 0.5rem 0.8rem;
+  border-radius: var(--radius-sm);
+  color: #1e40af;
+}
+
+.formula-warning {
+  background: var(--color-warning-bg);
+  color: var(--color-warning-text);
+  border: 1px solid var(--color-warning-border);
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  margin-bottom: 0.6rem;
+}
+
+/* ── Worked Example Card ───────────────────────────────────────────────── */
+.example-block {
+  border: 1px solid #bfdbfe;
+  background: #fbfdff;
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  margin: 1.5rem 0;
+  page-break-inside: avoid;
+}
+
+.example-title {
+  color: #1d4ed8;
+  font-size: 1.1rem;
+  margin-top: 0;
+  margin-bottom: 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.example-title::before {
+  content: "✎";
+  font-size: 1.1rem;
+  color: #3b82f6;
+}
+
+.example-problem {
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+  color: var(--color-dark);
+}
+
+.example-given {
+  background: #f1f5f9;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  margin-bottom: 0.8rem;
+}
+
+.solution-steps {
+  margin-top: 0.8rem;
+  margin-bottom: 0.8rem;
+}
+
+.solution-steps ol {
+  padding-left: 1.4rem;
+}
+
+.solution-step {
+  margin-bottom: 0.5rem;
+  line-height: 1.5;
+}
+
+.final-answer-box {
+  background: var(--color-success-bg);
+  border: 1px solid var(--color-success-border);
+  color: var(--color-success-text);
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  margin-top: 0.8rem;
+}
+
+/* ── Comparison Table ──────────────────────────────────────────────────── */
+.table-block {
+  margin: 1.5rem 0;
+  overflow-x: auto;
+  page-break-inside: avoid;
+}
+
+.table-title {
+  font-size: 1.05rem;
+  color: var(--color-dark);
+  margin-bottom: 0.3rem;
+}
+
+.table-description {
+  font-size: 0.88rem;
+  color: var(--color-muted);
+  margin-bottom: 0.6rem;
+}
+
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  background: var(--color-white);
+  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.comparison-table th, .comparison-table td {
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--color-border);
+  text-align: left;
+}
+
+.comparison-table th {
+  background: #1e3a8a;
+  color: var(--color-white);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.comparison-table tr:nth-child(even) td {
+  background-color: var(--color-bg-light);
+}
+
+.comparison-table tr:hover td {
+  background-color: #f1f5f9;
+}
+
+/* ── Diagram Card ──────────────────────────────────────────────────────── */
+.diagram-block {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  margin: 1.5rem 0;
+  text-align: center;
+  page-break-inside: avoid;
+}
+
+.diagram-title {
+  font-size: 1.05rem;
+  color: var(--color-dark);
+  margin-top: 0;
+  margin-bottom: 0.8rem;
+}
+
+.diagram-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 120px;
+  overflow-x: auto;
+  padding: 0.5rem;
+}
+
+.diagram-explanation {
+  font-size: 0.88rem;
+  color: var(--color-muted);
+  margin-top: 0.8rem;
+  text-align: left;
+  border-top: 1px solid var(--color-border);
+  padding-top: 0.6rem;
+}
+
+/* ── Image Block ───────────────────────────────────────────────────────── */
+.image-block {
+  margin: 1.5rem 0;
+  text-align: center;
+  page-break-inside: avoid;
+}
+
+.image-block figure {
+  margin: 0;
+  display: inline-block;
+  max-width: 100%;
+}
+
+.image-block img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.image-caption {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  margin-top: 0.5rem;
+  font-style: italic;
+}
+
+.image-attribution {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  margin-top: 0.2rem;
+}
+
+.image-fallback {
+  background: var(--color-bg-light);
+  border: 1px dashed var(--color-border-dark);
+  padding: 1.5rem;
+  border-radius: var(--radius-sm);
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+/* ── Practice Question & GATE PYQ Card ─────────────────────────────────── */
+.question-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  margin: 1.25rem 0;
+  page-break-inside: avoid;
+  box-shadow: var(--shadow-sm);
+}
+
+.question-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.question-badges {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.badge-qtype {
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+.badge-year {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.badge-marks {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.question-text {
+  font-weight: 600;
+  font-size: 0.98rem;
+  margin-bottom: 0.75rem;
+  color: var(--color-dark);
+}
+
+.question-options {
+  list-style-type: upper-alpha;
+  padding-left: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.question-options li {
+  margin-bottom: 0.35rem;
+}
+
+.question-answer-box {
+  background: #f8fafc;
+  border-top: 1px solid var(--color-border);
+  padding-top: 0.6rem;
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+}
+
+.correct-answer-pill {
+  font-weight: 700;
+  color: var(--color-success-text);
+  background: var(--color-success-bg);
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-sm);
+  display: inline-block;
+  margin-bottom: 0.4rem;
+}
+
+.question-explanation {
+  color: var(--color-text);
+  font-size: 0.88rem;
+}
+
+/* ── Quick Revision Section ────────────────────────────────────────────── */
+.revision-container {
+  background: #faf5ff;
+  border: 1px solid #e9d5ff;
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  margin-top: 2rem;
+  page-break-inside: avoid;
+}
+
+.revision-container h3 {
+  color: #6b21a8;
+  margin-top: 0;
+}
+
+.revision-list {
+  padding-left: 1.4rem;
+  margin-bottom: 1rem;
+}
+
+.revision-list li {
+  margin-bottom: 0.4rem;
+}
+
+/* ── Common Mistakes Section ───────────────────────────────────────────── */
+.mistakes-container {
+  margin-top: 2rem;
+}
+
+.mistake-card {
+  background: var(--color-error-bg);
+  border: 1px solid #fecaca;
+  border-left: 4px solid var(--color-error-border);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  margin-bottom: 1rem;
+  page-break-inside: avoid;
+}
+
+.mistake-header {
+  color: var(--color-error-text);
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.mistake-correction {
+  color: var(--color-success-text);
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.mistake-explanation {
+  font-size: 0.88rem;
+  color: var(--color-text);
+}
+
+/* ── Source References ─────────────────────────────────────────────────── */
+.references-section {
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--color-border);
+  padding-top: 1.5rem;
+}
+
+.references-list {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  padding-left: 1.2rem;
+}
+
+.references-list li {
+  margin-bottom: 0.35rem;
+}
+
+.source-tag {
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+/* ── Print / PDF Layout Rules ──────────────────────────────────────────── */
+
+/* Complete original tutor notes */
+.complete-notes-section {
+    margin: 2.5rem 0;
+    padding: 2rem;
+    background: #ffffff;
+    border: 1px solid #dbe3ef;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(30, 50, 80, 0.06);
+}
+
+.complete-notes-section > h2 {
+    margin: 0 0 0.5rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 2px solid #dbeafe;
+    color: #172554;
+}
+
+.complete-notes-intro {
+    margin: 0 0 1.5rem;
+    color: #64748b;
+    font-size: 0.94rem;
+}
+
+.complete-notes-content {
+    color: #263449;
+    font-size: 1rem;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.complete-notes-content h1,
+.complete-notes-content h2,
+.complete-notes-content h3,
+.complete-notes-content h4,
+.complete-notes-content h5,
+.complete-notes-content h6 {
+    margin: 1.8rem 0 0.75rem;
+    color: #1e3a5f;
+    line-height: 1.35;
+}
+
+.complete-notes-content h1 { font-size: 1.8rem; }
+.complete-notes-content h2 { font-size: 1.55rem; }
+.complete-notes-content h3 { font-size: 1.3rem; }
+.complete-notes-content h4 { font-size: 1.12rem; }
+
+.complete-notes-content p {
+    margin: 0.7rem 0 1rem;
+}
+
+.complete-notes-content ul,
+.complete-notes-content ol {
+    margin: 0.65rem 0 1.2rem;
+    padding-left: 1.8rem;
+}
+
+.complete-notes-content li {
+    margin: 0.35rem 0;
+    padding-left: 0.2rem;
+}
+
+.complete-notes-content blockquote {
+    margin: 1.2rem 0;
+    padding: 0.8rem 1.2rem;
+    border-left: 4px solid #60a5fa;
+    background: #eff6ff;
+    color: #334155;
+}
+
+.complete-notes-content pre {
+    margin: 1rem 0;
+    padding: 1rem;
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #f8fafc;
+    line-height: 1.55;
+}
+
+.complete-notes-content code {
+    padding: 0.12rem 0.3rem;
+    border-radius: 4px;
+    background: #f1f5f9;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.9em;
+}
+
+.complete-notes-content pre code {
+    padding: 0;
+    background: transparent;
+    font-size: 0.88rem;
+}
+
+.complete-notes-content table {
+    display: block;
+    width: 100%;
+    margin: 1.2rem 0;
+    overflow-x: auto;
+    border-collapse: collapse;
+}
+
+.complete-notes-content th,
+.complete-notes-content td {
+    min-width: 110px;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid #dbe3ef;
+    text-align: left;
+    vertical-align: top;
+}
+
+.complete-notes-content th {
+    background: #eff6ff;
+    color: #1e3a5f;
+}
+
+.complete-notes-content tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+.complete-notes-content hr {
+    margin: 1.8rem 0;
+    border: 0;
+    border-top: 1px solid #dbe3ef;
+}
+
+@media print {
+    .complete-notes-section {
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        break-before: page;
+    }
+
+    .complete-notes-content pre,
+    .complete-notes-content blockquote,
+    .complete-notes-content table {
+        break-inside: avoid;
+    }
+
+    .complete-notes-content pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media print {
+  body {
+    background: transparent;
+    font-size: 12pt;
+    color: #000;
+  }
+
+  .document-container {
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  h1, h2, h3 {
+    page-break-after: avoid;
+  }
+
+  .formula-block,
+  .example-block,
+  .diagram-block,
+  .question-card,
+  .table-block,
+  .mistake-card,
+  .image-block {
+    page-break-inside: avoid !important;
+  }
+
+  .toc-box {
+    page-break-after: always;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}

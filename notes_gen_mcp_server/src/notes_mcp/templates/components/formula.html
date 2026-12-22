@@ -1,0 +1,35 @@
+{# Template component for a Formula block #}
+<div class="formula-block" {% if formula.source_ids %}data-sources="{{ formula.source_ids | join(',') }}"{% endif %}>
+    <h4 class="formula-title">{{ formula.title }}</h4>
+    <div class="formula-latex math-block">\[ {{ formula.latex }} \]</div>
+    {% if formula.explanation %}
+    <p class="formula-explanation">{{ formula.explanation }}</p>
+    {% endif %}
+    {% if formula.variables %}
+    <div class="formula-variables">
+        <table class="variables-table">
+            <thead>
+                <tr>
+                    <th>Symbol</th>
+                    <th>Meaning</th>
+                    <th>Unit</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for var in formula.variables %}
+                <tr>
+                    <td><code>{{ var.symbol }}</code></td>
+                    <td>{{ var.meaning }}</td>
+                    <td><span class="unit">{{ var.unit if var.unit else "—" }}</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+    {% if formula.example_usage %}
+    <div class="formula-usage">
+        <strong>Example Usage:</strong> {{ formula.example_usage }}
+    </div>
+    {% endif %}
+</div>

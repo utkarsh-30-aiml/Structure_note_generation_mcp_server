@@ -1,0 +1,30 @@
+<!-- Learning Progress Checkpoint Component Template -->
+<div class="learning-checkpoint-container" data-subtopic-id="{{ subtopic_id }}" data-document-id="{{ document_id }}">
+    <div class="checkpoint-header">
+        <span class="checkpoint-label">Learning Checkpoint:</span>
+        <span class="checkpoint-title">{{ subtopic_title }}</span>
+        <span class="checkpoint-badge status-{{ current_status }}">{{ current_status | upper }}</span>
+    </div>
+
+    <div class="checkpoint-controls">
+        <div class="status-btn-group" role="group" aria-label="Learning status selection">
+            <button type="button" class="btn-status btn-zero {% if current_status == 'zero' %}active{% endif %}" data-status="zero" title="Not studied or not understood">
+                <span class="dot"></span> Not Started
+            </button>
+            <button type="button" class="btn-status btn-partial {% if current_status == 'partial' %}active{% endif %}" data-status="partial" title="Partially understood; requires revision">
+                <span class="dot"></span> Needs Revision
+            </button>
+            <button type="button" class="btn-status btn-complete {% if current_status == 'complete' %}active{% endif %}" data-status="complete" title="Understood by the student">
+                <span class="dot"></span> Mastered
+            </button>
+        </div>
+    </div>
+
+    <div class="checkpoint-meta">
+        <span class="last-updated-text">Last updated: <span class="updated-time">{{ updated_at }}</span></span>
+        <div class="revision-note-wrapper">
+            <input type="text" class="revision-note-input" placeholder="Add revision note (optional)..." value="{{ revision_note }}" maxlength="250" />
+            <button type="button" class="btn-save-note">Save</button>
+        </div>
+    </div>
+</div>

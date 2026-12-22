@@ -1,0 +1,14 @@
+{# Template component for an Image block #}
+<div class="image-block" {% if image.source_id %}data-source-id="{{ image.source_id }}"{% endif %}>
+    <figure>
+        <img src="{{ image.local_src if image.local_src else image.image_url }}" alt="{{ image.alt_text | default(image.caption, true) | default('Diagram or illustration') }}" loading="lazy" />
+        {% if image.caption %}
+        <figcaption class="image-caption">{{ image.caption }}</figcaption>
+        {% endif %}
+        {% if image.source_url %}
+        <div class="image-attribution">
+            Source: <a href="{{ image.source_url }}" target="_blank" rel="noopener noreferrer">{{ image.source_url }}</a>
+        </div>
+        {% endif %}
+    </figure>
+</div>

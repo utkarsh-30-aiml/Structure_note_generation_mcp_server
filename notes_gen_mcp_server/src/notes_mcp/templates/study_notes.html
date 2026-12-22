@@ -1,0 +1,238 @@
+﻿{% extends "base.html" %}
+
+{# Macro to recursively render a section and its subsections #}
+{% macro render_section(sec, level=2, prefix="", sec_index=1) %}
+    {% set current_prefix = prefix ~ (sec_index | string) ~ "." %}
+    <div class="section-block" id="sec-{{ current_prefix | replace('.', '-') }}">
+        {% if level == 2 %}
+            <h2>{{ current_prefix }} {{ sec.heading | strip_heading_number }}</h2>
+        {% elif level == 3 %}
+            <h3>{{ current_prefix }} {{ sec.heading | strip_heading_number }}</h3>
+        {% elif level == 4 %}
+            <h4>{{ current_prefix }} {{ sec.heading | strip_heading_number }}</h4>
+        {% else %}
+            <h5>{{ current_prefix }} {{ sec.heading | strip_heading_number }}</h5>
+        {% endif %}
+
+        {% if sec.explanation %}
+            <p>{{ sec.explanation }}</p>
+        {% endif %}
+
+        {% if sec.key_points %}
+            <div class="key-points-box">
+                <h4>Key Takeaways</h4>
+                <ul>
+                    {% for pt in sec.key_points %}
+                        <li>{{ pt }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+
+        {% for formula in sec.formulas %}
+            {% include "components/formula.html" %}
+        {% endfor %}
+
+        {% for example in sec.examples %}
+            {% include "components/example.html" %}
+        {% endfor %}
+
+        {% for table in sec.tables %}
+            {% include "components/table.html" %}
+        {% endfor %}
+
+        {% for diagram in sec.diagrams %}
+            {% include "components/diagram.html" %}
+        {% endfor %}
+
+        {% for image in sec.images %}
+            {% include "components/image.html" %}
+        {% endfor %}
+
+        {% if sec.subsections %}
+            <div class="subsection-block">
+                {% for sub in sec.subsections %}
+                    {{ render_section(sub, level + 1, current_prefix, loop.index) }}
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+{% endmacro %}
+
+{% block content %}
+    <!-- Document Header / Cover -->
+    <header class="doc-header">
+        <h1>{{ notes.title }}</h1>
+        <div class="doc-meta-badge-row">
+            <span class="badge badge-subject">{{ notes.subject }}</span>
+            <span class="badge badge-topic">{{ notes.topic }}</span>
+            {% if notes.difficulty_level %}
+                <span class="badge badge-difficulty">Difficulty: {{ notes.difficulty_level }}</span>
+            {% endif %}
+            {% if notes.estimated_study_time %}
+                <span class="badge badge-time">Est. Time: {{ notes.estimated_study_time }}</span>
+            {% endif %}
+        </div>
+        {% if notes.description %}
+            <p class="doc-description">{{ notes.description }}</p>
+        {% endif %}
+    </header>
+
+    <!-- Prerequisites -->
+    {% if notes.prerequisites %}
+    <div class="prereq-box">
+        <h3>Prerequisites</h3>
+        <ul>
+            {% for req in notes.prerequisites %}
+                <li>{{ req }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <!-- Learning Objectives -->
+    {% if notes.learning_objectives %}
+    <div class="objectives-box">
+        <h3>Learning Objectives</h3>
+        <ul>
+            {% for obj in notes.learning_objectives %}
+                <li>{{ obj }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <!-- Table of Contents -->
+    {% if toc %}
+    <nav class="toc-box">
+        <h3>Table of Contents</h3>
+        <ol>
+            {% for item in toc %}
+                <li>
+                    <a href="#{{ item.anchor }}">{{ item.title }}</a>
+                    {% if item.children %}
+                    <ol>
+                        {% for sub in item.children %}
+                        <li><a href="#{{ sub.anchor }}">{{ sub.title }}</a></li>
+                        {% endfor %}
+                    </ol>
+                    {% endif %}
+                </li>
+            {% endfor %}
+            {% if notes.quick_revision %}
+                <li><a href="#sec-quick-revision">Quick Revision</a></li>
+            {% endif %}
+            {% if notes.common_mistakes %}
+                <li><a href="#sec-common-mistakes">Common Mistakes</a></li>
+            {% endif %}
+            {% if notes.practice_questions %}
+                <li><a href="#sec-practice-questions">GATE PYQs & Practice Questions</a></li>
+            {% endif %}
+            {% if notes.source_references %}
+                <li><a href="#sec-references">References & Sources</a></li>
+            {% endif %}
+        </ol>
+    </nav>
+    {% endif %}
+
+    <!-- Main Study Content -->
+    <main>
+        {% for sec in notes.sections %}
+            {{ render_section(sec, 2, "", loop.index) }}
+        {% endfor %}
+    </main>
+
+    {% if original_markdown_html %}
+    <!-- Complete Original Tutor Notes -->
+    <section class="complete-notes-section" id="sec-complete-tutor-notes">
+        <h2>Complete Tutor Notes</h2>
+        <p class="complete-notes-intro">
+            Full original study content, preserved from the tutor conversation.
+        </p>
+        <div class="complete-notes-content">
+            {{ original_markdown_html | safe }}
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- Quick Revision Section -->
+    {% if notes.quick_revision %}
+    <section class="revision-container" id="sec-quick-revision">
+        <h3>âš¡ Quick Revision</h3>
+        {% if notes.quick_revision.important_formulas %}
+            <h4>Essential Formulas</h4>
+            <ul class="revision-list">
+                {% for f in notes.quick_revision.important_formulas %}
+                    <li>{{ f }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        {% if notes.quick_revision.important_facts %}
+            <h4>Important Facts</h4>
+            <ul class="revision-list">
+                {% for fact in notes.quick_revision.important_facts %}
+                    <li>{{ fact }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        {% if notes.quick_revision.key_summaries %}
+            <h4>Key Summaries</h4>
+            <ul class="revision-list">
+                {% for sum_item in notes.quick_revision.key_summaries %}
+                    <li>{{ sum_item }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </section>
+    {% endif %}
+
+    <!-- Common Mistakes Section -->
+    {% if notes.common_mistakes %}
+    <section class="mistakes-container" id="sec-common-mistakes">
+        <h2>âš ï¸ Common Pitfalls & Mistakes</h2>
+        {% for m in notes.common_mistakes %}
+            <div class="mistake-card">
+                <div class="mistake-header">âŒ Mistake: {{ m.mistake }}</div>
+                <div class="mistake-correction">âœ“ Correction: {{ m.correction }}</div>
+                {% if m.explanation %}
+                <div class="mistake-explanation">{{ m.explanation }}</div>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </section>
+    {% endif %}
+
+    <!-- Practice Questions / GATE PYQs -->
+    {% if notes.practice_questions %}
+    <section id="sec-practice-questions" style="margin-top: 2.5rem;">
+        <h2>ðŸ“ GATE PYQs & Practice Problems</h2>
+        {% for q in notes.practice_questions %}
+            {% set question = q %}
+            {% include "components/question.html" %}
+        {% endfor %}
+    </section>
+    {% endif %}
+
+    <!-- Source References -->
+    {% if notes.source_references %}
+    <footer class="references-section" id="sec-references">
+        <h3>Source References & Attribution</h3>
+        <ol class="references-list">
+            {% for ref in notes.source_references %}
+            <li id="ref-{{ ref.source_id }}">
+                <span class="source-tag">[{{ ref.source_id }}]</span>
+                <strong>{{ ref.title }}</strong>
+                {% if ref.source_name %} â€” <em>{{ ref.source_name }}</em>{% endif %}
+                {% if ref.source_url %}
+                    â€” <a href="{{ ref.source_url }}" target="_blank" rel="noopener noreferrer">{{ ref.source_url }}</a>
+                {% endif %}
+                {% if ref.relevance %}
+                    <br><small style="color: #64748b;">Relevance: {{ ref.relevance }}</small>
+                {% endif %}
+            </li>
+            {% endfor %}
+        </ol>
+    </footer>
+    {% endif %}
+{% endblock %}
+

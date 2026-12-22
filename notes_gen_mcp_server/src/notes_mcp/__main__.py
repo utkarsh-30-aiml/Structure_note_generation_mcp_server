@@ -1,0 +1,5 @@
+"""Entry point for running: python -m notes_mcp"""
+from notes_mcp.server import mcp
+
+if __name__ == "__main__":
+    mcp.run()
